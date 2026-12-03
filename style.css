@@ -1301,3 +1301,343 @@ img {
         padding: 28px 18px;
     }
 }
+/* =========================================
+   FINAL LAYOUT CORRECTIONS
+========================================= */
+
+/* Prevent sections from overlapping */
+
+.gallery-section,
+.letter-section,
+.main-character-section,
+#cake {
+    position: relative;
+    width: 100%;
+    clear: both;
+}
+
+/* =========================================
+   GALLERY - TWO SEPARATE PHOTOS
+========================================= */
+
+.gallery-section {
+    padding: 60px 20px;
+    overflow: visible;
+}
+
+.gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    align-items: start;
+
+    width: min(900px, 100%);
+    margin: 35px auto 0;
+
+    position: relative;
+    overflow: visible;
+}
+
+.gallery-photo {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+
+    padding: 12px 12px 18px;
+
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.gallery-photo img {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: 330px;
+
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gallery-photo p {
+    position: relative;
+    width: 100%;
+    margin: 12px 0 0;
+    text-align: center;
+}
+
+/* =========================================
+   LETTER SECTION - NO OVERLAPPING
+========================================= */
+
+.letter-section {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    margin: 70px auto;
+    padding: 55px 20px;
+
+    overflow: visible;
+    clear: both;
+}
+
+/* =========================================
+   LETTER POPUP - FULLY READABLE
+========================================= */
+
+#letterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    overflow: auto;
+
+    background: rgba(30, 10, 18, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+#letterOverlay.active {
+    display: flex;
+}
+
+#letterOverlay .letter-window {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(650px, 100%);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 20px 28px 30px;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    background: var(--paper);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+#letterOverlay .close-letter {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    align-self: flex-end;
+    flex-shrink: 0;
+
+    float: none;
+    margin: 0 0 12px;
+    cursor: pointer;
+}
+
+#letterOverlay .letter-content {
+    position: relative;
+
+    display: block;
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+    line-height: 1.8;
+}
+
+#letterOverlay .letter-content p {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   CAKE - ALIGN FIVE CANDLES
+========================================= */
+
+.cake-scene {
+    position: relative;
+
+    width: min(420px, 90vw);
+    height: 330px;
+
+    margin: 35px auto;
+    overflow: visible;
+}
+
+/* Cake plate */
+
+.cake-plate {
+    position: absolute;
+
+    left: 50%;
+    bottom: 20px;
+
+    transform: translateX(-50%);
+
+    width: min(350px, 90%);
+    height: 18px;
+
+    z-index: 1;
+}
+
+/* Bottom cake layer */
+
+.cake-bottom {
+    position: absolute;
+
+    left: 50%;
+    bottom: 38px;
+
+    transform: translateX(-50%);
+
+    width: min(300px, 85%);
+    height: 75px;
+
+    z-index: 2;
+}
+
+/* Middle cake layer */
+
+.cake-middle {
+    position: absolute;
+
+    left: 50%;
+    bottom: 98px;
+
+    transform: translateX(-50%);
+
+    width: min(260px, 75%);
+    height: 75px;
+
+    z-index: 3;
+}
+
+/* Top cake layer */
+
+.cake-top {
+    position: absolute;
+
+    left: 50%;
+    bottom: 158px;
+
+    transform: translateX(-50%);
+
+    width: min(260px, 75%);
+    height: 42px;
+
+    z-index: 4;
+}
+
+/* All five candles in one row */
+
+.candles {
+    position: absolute;
+
+    left: 50%;
+    bottom: 195px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    width: min(220px, 65%);
+    height: 60px;
+
+    z-index: 8;
+}
+
+.candles .candle {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    flex: 0 0 12px;
+
+    width: 12px;
+    height: 55px;
+
+    margin: 0;
+}
+
+/* Keep flames above candles */
+
+.candles .flame {
+    position: absolute;
+    left: 50%;
+    top: -20px;
+
+    transform: translateX(-50%);
+    z-index: 9;
+}
+
+/* Hide flames after blowing */
+
+#cake.cake-blown .flame {
+    display: none;
+}
+
+/* =========================================
+   MOBILE FIXES
+========================================= */
+
+@media (max-width: 650px) {
+
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        width: min(420px, 100%);
+    }
+
+    .gallery-photo img {
+        height: 280px;
+    }
+
+    .letter-section {
+        margin: 45px auto;
+        padding: 40px 16px;
+    }
+
+    #letterOverlay {
+        padding: 10px;
+    }
+
+    #letterOverlay .letter-window {
+        width: 100%;
+        max-height: calc(100dvh - 20px);
+        padding: 16px 18px 25px;
+    }
+
+    .cake-scene {
+        width: 95vw;
+        max-width: 420px;
+    }
+
+    .candles {
+        width: 65%;
+    }
+}
